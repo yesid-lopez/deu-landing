@@ -1,218 +1,93 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 
-const APP_STORE_URL =
-  "https://apps.apple.com/de/app/deu-einb%C3%BCrgerungstest-2025/id6746731600?l=en-GB";
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.lulo.deu";
+import { navLinks, site } from "@/lib/site";
+
+const linkClass = "text-sm text-white/50 transition-colors hover:text-white";
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white relative overflow-hidden">
-      {/* Curved top edge */}
-      <div className="h-6 w-full bg-navy-900 relative overflow-hidden">
-        <div className="absolute bottom-0 left-[-50%] right-0 h-12 w-[200%] bg-black rounded-t-[100%]"></div>
-      </div>
-
-      {/* Glass-like layer */}
-      <div className="absolute inset-0 bg-white/5 backdrop-blur-[2px] z-10 pointer-events-none"></div>
-
-      {/* Subtle radial glow */}
+    <footer className="relative overflow-hidden bg-[#0b0b0b] text-white">
       <div
-        className="absolute inset-0 opacity-20 z-0 pointer-events-none"
+        className="pointer-events-none absolute inset-0 z-0 opacity-30"
         style={{
           background:
-            "radial-gradient(circle at center 30%, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%)",
+            "radial-gradient(circle at 50% 20%, rgba(155,212,224,0.2) 0%, rgba(11,11,11,0) 60%)",
         }}
-      ></div>
+      />
 
-      {/* Grain layers */}
-      <div
-        className="absolute inset-0 opacity-50 mix-blend-overlay pointer-events-none z-20"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          backgroundSize: "200px 200px",
-          backgroundRepeat: "repeat",
-        }}
-      ></div>
-
-      <div
-        className="absolute inset-0 opacity-30 mix-blend-soft-light pointer-events-none z-20"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          backgroundSize: "300px 300px",
-          backgroundRepeat: "repeat",
-        }}
-      ></div>
-
-      <div className="max-w-7xl mx-auto pt-10 pb-0 px-6 md:px-12 relative z-30">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand Column */}
+      <div className="relative z-20 mx-auto max-w-7xl px-6 pt-14 md:px-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5 mb-5 group">
-              <Image
-                src="/DEU.png"
-                alt="DEU logo"
-                width={32}
-                height={32}
-                className="w-8 h-8 rounded-xl"
-              />
-              <span className="font-semibold text-lg group-hover:opacity-80 transition-opacity">
-                DEU
-              </span>
+            <Link href="/" className="mb-5 flex items-center gap-2.5">
+              <Image src={site.logo} alt="DEU app icon" width={32} height={32} className="h-8 w-8 rounded-xl" />
+              <span className="font-display text-lg font-extrabold">DEU</span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Your mobile companion for the Leben in Deutschland test. Practice
-              questions, mock tests, and instant feedback — built for offline
-              study.
+            <p className="max-w-xs text-sm leading-relaxed text-white/50">
+              The study app for the Einbürgerungstest and the Leben in
+              Deutschland test 2026: all 310 official questions, mock exams and
+              translations.
             </p>
           </div>
 
-          {/* App Column */}
           <div>
-            <h4 className="text-lg mb-4 font-medium">App</h4>
+            <h4 className="mb-4 font-display text-lg font-bold">App</h4>
+            <ul className="space-y-3">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={`/${link.href}`} className={linkClass}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-4 font-display text-lg font-bold">Download</h4>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="#features"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Features
+                <a href={site.appStoreUrl} target="_blank" rel="noopener noreferrer" data-umami-event="Download App Store" data-umami-event-location="footer" className={linkClass}>
+                  DEU for iPhone &amp; iPad
                 </a>
               </li>
               <li>
-                <a
-                  href="#screenshots"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Screenshots
+                <a href={site.playStoreUrl} target="_blank" rel="noopener noreferrer" data-umami-event="Download Google Play" data-umami-event-location="footer" className={linkClass}>
+                  DEU for Android
                 </a>
               </li>
               <li>
-                <a
-                  href="#how-it-works"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  How It Works
-                </a>
-              </li>
-              <li>
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-umami-event="Download App Store"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Download on iOS
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-umami-event="Download Google Play"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Download on Android
-                </a>
+                <Link href="/privacy" className={linkClass}>Privacy Policy</Link>
               </li>
             </ul>
           </div>
 
-          {/* Legal Column */}
           <div>
-            <h4 className="text-lg mb-4 font-medium">Legal</h4>
+            <h4 className="mb-4 font-display text-lg font-bold">Lulo</h4>
             <ul className="space-y-3">
+              <li><a href={`mailto:${site.supportEmail}`} className={linkClass}>Support</a></li>
+              <li><a href="https://www.luloai.com/about-us" target="_blank" rel="noopener noreferrer" className={linkClass}>About us</a></li>
               <li>
-                <Link
-                  href="/privacy"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Developer Column */}
-          <div>
-            <h4 className="text-lg mb-4 font-medium">Developer</h4>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="https://www.luloai.com/about-us"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.luloai.com/contact-us"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Contact Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-umami-event="Download App Store"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  App Store Page
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-umami-event="Download Google Play"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Google Play Page
+                <a href="https://apps.apple.com/de/app/artikel-der-die-das/id6752939441" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Artikel: Der, Die, Das
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Big lulo branding */}
-        <div className="mt-10 relative overflow-hidden" style={{ height: "8rem" }}>
-          <h2 className="text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter absolute bottom-[-1rem] sm:bottom-[-1.25rem] md:bottom-[-2rem] lg:bottom-[-3rem] select-none">
-            lulo
-          </h2>
-          <Image
-            src="/lulo.png"
-            alt="Lulo"
-            width={192}
-            height={192}
-            className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 absolute bottom-[-2rem] sm:bottom-[-2.5rem] md:bottom-[-3.5rem] lg:bottom-[-4.5rem] right-0 invert"
-          />
-        </div>
-
-        {/* Bottom bar */}
-        <div className="py-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 relative z-40">
-          <p className="text-xs text-gray-500">
-            &copy; {new Date().getFullYear()} Lulo. All rights reserved.
+        <div className="relative mt-12 h-24 overflow-hidden sm:h-32 lg:h-44">
+          <p className="absolute bottom-[-0.75rem] select-none font-display text-[3.5rem] font-extrabold leading-none tracking-tighter text-white/[0.07] sm:bottom-[-1rem] sm:text-[5rem] lg:bottom-[-2.5rem] lg:text-[11rem]">
+            Bestanden!
           </p>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-accent-blue font-medium">Leben</span>
-            <span className="text-gray-600">&middot;</span>
-            <span className="text-accent-pink font-medium">in</span>
-            <span className="text-gray-600">&middot;</span>
-            <span className="text-accent-emerald font-medium">Deutschland</span>
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-5 sm:flex-row">
+          <p className="text-xs text-white/40">
+            &copy; {new Date().getFullYear()} {site.company}. Not affiliated with the BAMF.
+          </p>
+          <div className="flex items-center gap-2 text-sm font-bold">
+            <span className="text-sky">Leben</span>
+            <span className="text-sun">in</span>
+            <span className="text-lime">Deutschland</span>
           </div>
         </div>
       </div>

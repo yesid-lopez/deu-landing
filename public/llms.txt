@@ -1,0 +1,21 @@
+# DEU: Leben in Deutschland 2026
+
+> DEU is a free iOS and Android app for preparing for the German citizenship test (Einbürgerungstest), also called the "Leben in Deutschland" (LiD) test. It contains all 310 official questions for 2026, 33-question timed mock exams, state questions for all 16 Bundesländer, explanations for every answer, and one-tap translation into 9+ languages. Works offline, no account. Made by Lulo.
+
+## Pages
+
+- [Home](https://deu.luloai.com/): Product page for the DEU Einbürgerungstest app, with an FAQ about the test
+- [Privacy Policy](https://deu.luloai.com/privacy)
+
+## Key facts
+
+- Platforms: iPhone, iPad (iOS 17+), Mac (Apple silicon), Android
+- Price: Free. Optional one-time in-app purchase to remove ads. No subscription.
+- Questions: 310 official questions (300 general + 10 per Bundesland)
+- Exam mode: 33 questions (30 general + 3 state), timer, pass mark 17/33 for citizenship
+- Translations: English, Turkish, Arabic, Russian, Persian, Polish, Romanian, Spanish, Italian and more
+- Other features: visual questions, flashcards, saved questions, progress stats, streaks, widget
+- Offline: Yes. Account: not required.
+- App Store: https://apps.apple.com/de/app/deu-leben-in-deutschland-2026/id6746731600
+- Google Play: https://play.google.com/store/apps/details?id=com.lulo.deu
+- Support: saradrada@luloai.com

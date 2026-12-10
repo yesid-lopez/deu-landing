@@ -1,185 +1,128 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 
-const APP_STORE_URL =
-  "https://apps.apple.com/de/app/deu-einb%C3%BCrgerungstest-2025/id6746731600?l=en-GB";
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.lulo.deu";
+import { IPhoneFrame } from "@/components/iphone-frame";
+import { QuizCard } from "@/components/quiz-card";
+import { StoreBadges } from "@/components/store-badges";
+import { stats } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-16 bg-warm-white">
-      {/* Background gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-32 left-[10%] w-[500px] h-[500px] bg-accent-blue/[0.04] rounded-full blur-[100px]" />
-        <div className="absolute bottom-20 right-[5%] w-[600px] h-[600px] bg-accent-pink/[0.04] rounded-full blur-[100px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-sage-200/20 rounded-full blur-[120px]" />
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-white pt-16">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-24 top-10 h-[480px] w-[480px] rounded-full bg-sky/45 blur-[120px]" />
+        <div className="absolute -right-28 bottom-0 h-[420px] w-[420px] rounded-full bg-lime/45 blur-[120px]" />
+        <div className="absolute left-[48%] top-16 h-[240px] w-[240px] rounded-full bg-sun/40 blur-[90px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          {/* Left — Text */}
+      {/* Shapes echoing the app icon */}
+      <span aria-hidden="true" className="absolute left-[9%] top-28 hidden h-8 w-8 rounded-full bg-sun lg:block" />
+      <span aria-hidden="true" className="absolute right-[16%] top-36 hidden h-5 w-10 bg-sky lg:block" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
           <div className="text-center lg:text-left">
-            <motion.div
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="mb-5 inline-flex items-center gap-2 rounded-full bg-sun-100 px-4 py-1.5 text-xs font-bold sm:text-sm text-ink"
+            >
+              <span className="h-2 w-2 rounded-full bg-correct" />
+              Einbürgerungstest &amp; LiD 2026
+            </motion.p>
+
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
+              className="font-display text-[2.35rem] font-extrabold leading-[1.02] min-[400px]:text-[2.6rem] tracking-tight text-ink sm:text-6xl lg:text-[4.5rem]"
             >
-              <p className="text-navy-400 text-base sm:text-lg font-medium mb-5 tracking-wide">
-                The best app for the citizenship test
-              </p>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-navy-900">
-                <span className="relative inline-block">
-                  <span className="text-accent-blue">Pass</span>
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    viewBox="0 0 100 8"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M1 6C20 2 80 2 99 6"
-                      stroke="#3b82f6"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>{" "}
-                the Leben in Deutschland{" "}
-                <span className="relative inline-block">
-                  <span className="text-accent-pink">test</span>
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    viewBox="0 0 100 8"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M1 6C20 2 80 2 99 6"
-                      stroke="#e84393"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>{" "}
-                the{" "}
-                <span className="relative inline-block">
-                  <span className="text-accent-emerald">easy</span>
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    viewBox="0 0 100 8"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M1 6C20 2 80 2 99 6"
-                      stroke="#10b981"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>{" "}
-                way.
-              </h1>
-            </motion.div>
+              Pass the{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10">Einbürgerungstest</span>
+                <span aria-hidden="true" className="absolute inset-x-0 bottom-1 z-0 h-3 bg-sun sm:h-5" />
+              </span>{" "}
+              on your first try.
+            </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="mt-7 text-lg sm:text-xl text-navy-400 max-w-lg leading-relaxed mx-auto lg:mx-0"
+              transition={{ delay: 0.25, duration: 0.6 }}
+              className="mx-auto mt-7 max-w-lg text-lg leading-relaxed text-neutral-600 sm:text-xl lg:mx-0"
             >
-              Practice official Einbürgerungstest questions across all 16
-              Bundesländer, take full mock tests, and get instant feedback —
-              fully offline, no account required.
+              All 310 official questions, realistic 33-question mock exams and
+              your Bundesland&apos;s questions, with an explanation for every
+              answer and a one-tap translation into your language.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.6 }}
-              className="mt-9 flex flex-wrap items-center gap-5 justify-center lg:justify-start"
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="mt-9"
             >
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-umami-event="Download App Store"
-                className="inline-block transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
-              >
-                <Image
-                  src="/images/appstore/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                  alt="Download on the App Store"
-                  width={180}
-                  height={60}
-                  className="h-[52px] w-auto"
-                />
-              </a>
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-umami-event="Download Google Play"
-                className="inline-block transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
-              >
-                <Image
-                  src="/images/playstore/google-play-badge-blk.svg"
-                  alt="Get it on Google Play"
-                  width={180}
-                  height={53}
-                  className="h-[52px] w-auto"
-                />
-              </a>
+              <StoreBadges location="hero" className="justify-center lg:justify-start" />
+              <p className="mt-3 text-[13px] font-semibold text-neutral-500">
+                Free · Works offline · No account needed
+              </p>
             </motion.div>
+
+            <motion.dl
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.6 }}
+              className="mt-10 flex items-center justify-center gap-6 sm:gap-8 lg:justify-start"
+            >
+              {stats.map((stat, i) => (
+                <div key={stat.label} className="flex items-center gap-6 sm:gap-8">
+                  {i > 0 && <div className="h-9 w-px bg-ink/10" />}
+                  <div>
+                    <dd className="flex items-center gap-1.5 font-display text-2xl font-extrabold text-ink">
+                      {stat.value}
+                      {"hasStar" in stat && stat.hasStar && <StarIcon />}
+                    </dd>
+                    <dt className="mt-0.5 text-[13px] font-semibold text-neutral-500">
+                      {stat.label}
+                    </dt>
+                  </div>
+                </div>
+              ))}
+            </motion.dl>
           </div>
 
-          {/* Right — App screenshots (hidden on mobile — the dedicated AppShowcase carousel below is the mobile preview) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="relative hidden md:flex justify-center items-center"
+            className="relative flex justify-center lg:justify-end"
           >
-            {/* Decorative icons */}
-            <div className="absolute -top-12 -right-10 w-28 h-28 sm:w-36 sm:h-36 opacity-70 pointer-events-none">
-              <Image src="/images/icon_3.svg" alt="" width={150} height={150} className="w-full h-auto" />
-            </div>
-            <div className="absolute -bottom-10 -right-14 w-24 h-24 sm:w-32 sm:h-32 opacity-50 pointer-events-none">
-              <Image src="/images/icon_5.svg" alt="" width={130} height={130} className="w-full h-auto" />
+            <div className="absolute -left-2 top-6 z-30 hidden -rotate-12 rounded-2xl bg-sun px-4 py-2.5 text-sm font-bold text-ink shadow-xl shadow-ink/10 lg:block">
+              Try a real exam question
+              <span className="ml-1.5">↘</span>
             </div>
 
-            <div className="relative z-10 flex items-start gap-3 sm:gap-5">
-              <div className="w-[42%] sm:w-[230px] lg:w-[250px] mt-10 shrink-0">
-                <div className="relative aspect-[931/2016] rounded-[36px] overflow-hidden border-[6px] border-navy-900/90 shadow-2xl bg-white">
-                  <Image
-                    src="/features/feature_1.jpeg"
-                    alt="DEU study dashboard"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 42vw, 250px"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-              <div className="w-[42%] sm:w-[230px] lg:w-[250px] shrink-0">
-                <div className="relative aspect-[931/2016] rounded-[36px] overflow-hidden border-[6px] border-navy-900/90 shadow-2xl bg-white">
-                  <Image
-                    src="/features/feature_2.jpeg"
-                    alt="Multiple choice practice questions"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 42vw, 250px"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
+            <IPhoneFrame className="w-[320px] rotate-[-2deg] sm:w-[340px] lg:rotate-[-3deg]">
+              <QuizCard />
+            </IPhoneFrame>
+
+            <div className="absolute -bottom-3 right-0 z-30 hidden rotate-6 rounded-2xl bg-lime px-4 py-2.5 text-sm font-extrabold text-ink shadow-xl shadow-lime/40 lg:block">
+              Tap 文A to translate
             </div>
           </motion.div>
         </div>
       </div>
     </section>
+  );
+}
+
+function StarIcon() {
+  return (
+    <svg className="h-5 w-5 fill-current text-sun-600" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+    </svg>
   );
 }
 

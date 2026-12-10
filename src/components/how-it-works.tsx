@@ -1,113 +1,80 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 
-type Step = {
-  number: string;
-  title: string;
-  description: string;
-  icon: string;
-  color: string;
-  lightColor: string;
-};
-
-const steps: Step[] = [
+const steps = [
   {
-    number: "1",
-    title: "Pick Your Bundesland",
+    step: "1",
+    title: "Pick your Bundesland",
     description:
-      "Choose your German state so you get the region-specific questions that will actually appear in your exam.",
-    icon: "/images/icon_4.svg",
-    color: "bg-accent-blue",
-    lightColor: "bg-accent-blue/10",
+      "Choose your state once. DEU adds its 10 state questions to the 300 general ones, the same mix as your exam.",
+    bg: "bg-sky",
   },
   {
-    number: "2",
-    title: "Practice Daily",
+    step: "2",
+    title: "Practise a little every day",
     description:
-      "Work through multiple-choice questions with instant feedback. Star the ones you want to revisit and build your knowledge step by step.",
-    icon: "/images/icon_3.svg",
-    color: "bg-accent-pink",
-    lightColor: "bg-accent-pink/10",
+      "Answer a few questions a day, read the explanations, translate when you're stuck and save the tricky ones. Your streak and stats show your progress.",
+    bg: "bg-sun",
   },
   {
-    number: "3",
-    title: "Take a Mock Test",
+    step: "3",
+    title: "Pass the mock exam",
     description:
-      "Simulate the real exam end-to-end, review your results, and head into the test with the confidence of someone who's done it before.",
-    icon: "/images/icon_7.svg",
-    color: "bg-accent-emerald",
-    lightColor: "bg-accent-emerald/10",
+      "Take timed 33-question mock tests. When you pass them every time, you're ready to book your Einbürgerungstest.",
+    bg: "bg-lime",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="relative overflow-hidden bg-white py-16 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-20"
+          className="mx-auto mb-14 max-w-2xl text-center"
         >
-          <span className="text-sm font-semibold text-sage-600 uppercase tracking-wider">
+          <span className="text-sm font-bold uppercase tracking-wider text-sky-700">
             How it works
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 tracking-tight">
-            Three simple steps
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            From download to &ldquo;Bestanden&rdquo;
           </h2>
-          <p className="mt-4 text-lg text-navy-400">
-            Getting started is easy. No account needed, no subscription
-            required.
+          <p className="mt-4 text-lg text-neutral-600">
+            No account and no subscription. Open the app and start practising.
           </p>
         </motion.div>
 
-        <div className="relative">
-          <div className="hidden md:block absolute top-[72px] left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-0.5 bg-navy-200/40" />
-
-          <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 30 }}
+        <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
+          {steps.map((step, index) => (
+            <div key={step.title} className="contents">
+              {index > 0 && (
+                <div aria-hidden="true" className="hidden items-center justify-center md:flex">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lg font-extrabold text-white">
+                    →
+                  </span>
+                </div>
+              )}
+              <motion.article
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-                className="flex flex-col items-center text-center"
+                transition={{ duration: 0.5, delay: index * 0.12 }}
+                className={`${step.bg} flex min-h-[240px] flex-col rounded-[1.75rem] p-7 text-ink`}
               >
-                <div className="relative mb-6 z-10">
-                  <div className="w-36 h-36 rounded-full bg-white">
-                    <div
-                      className={`w-full h-full rounded-full ${step.lightColor} flex items-center justify-center`}
-                    >
-                      <Image
-                        src={step.icon}
-                        alt={step.title}
-                        width={80}
-                        height={80}
-                        className="w-20 h-20"
-                      />
-                    </div>
-                  </div>
-                  <div
-                    className={`absolute -bottom-1 -right-1 w-10 h-10 rounded-full ${step.color} text-white text-sm font-bold flex items-center justify-center shadow-lg`}
-                  >
-                    {step.number}
-                  </div>
-                </div>
-
-                <h3 className="text-xl font-bold text-navy-900 mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-navy-500 leading-relaxed max-w-xs">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white font-display text-lg font-extrabold">
+                  {step.step}
+                </span>
+                <h3 className="mt-5 font-display text-2xl font-extrabold">{step.title}</h3>
+                <p className="mt-auto pt-6 text-[15px] leading-relaxed text-ink/80">
                   {step.description}
                 </p>
-              </motion.div>
-            ))}
-          </div>
+              </motion.article>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -10,7 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-outfit)", "var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
       },
       colors: {
@@ -75,6 +76,16 @@ export default {
           800: "#323a54",
           900: "#1b2332",
         },
+
+        // DEU brand pops — sampled from the app icon
+        sun: { DEFAULT: "#FFDD55", 50: "#FFFBEA", 100: "#FFF4C2", 200: "#FFEA8F", 500: "#FFDD55", 600: "#E8C232", 700: "#B8951A" },
+        sky: { DEFAULT: "#9BD4E0", 50: "#EFF8FA", 100: "#DDF0F4", 200: "#C2E5EC", 500: "#9BD4E0", 600: "#6FBCCC", 700: "#3F93A5" },
+        lime: { DEFAULT: "#BDE388", 50: "#F5FBEC", 100: "#E9F6D5", 200: "#D8EEB7", 500: "#BDE388", 600: "#9CCB5E", 700: "#6E9C34" },
+        coral: { DEFAULT: "#F4A28C", 50: "#FEF3EF", 100: "#FCE3DB", 500: "#F4A28C", 600: "#E9826A" },
+        correct: "#7BB383",
+        wrong: "#E5675B",
+        ink: "#111111",
+        paper: "#F7F5EF",
 
         // Accent colors (originally articles in reference design — used here as brand accents)
         "accent-blue": "#3b82f6",

@@ -1,54 +1,54 @@
 {
   "features": [
     {
-      "title": "Visual Questions",
-      "description": "Some questions test your knowledge of German symbols and flags visually — pick the correct image, not just the correct text.",
-      "screenshot": "/features/feature_10.jpeg"
+      "title": "Visual questions",
+      "description": "Some questions ask you to recognise flags, coats of arms or symbols. Pick the right image, just like in the exam.",
+      "screenshot": "/screens/screen-10.jpg"
     },
     {
-      "title": "Multiple Choice Question",
-      "description": "Engage with interactive multiple-choice questions on topics like politics, democracy, and German society. Choose the correct answer and test your knowledge in real-time.",
-      "screenshot": "/features/feature_2.jpeg"
+      "title": "Real exam questions",
+      "description": "Answer the official multiple-choice questions on politics, history, law and society exactly as they appear in the test.",
+      "screenshot": "/screens/screen-2.jpg"
     },
     {
-      "title": "Why Is This Correct?",
-      "description": "Every question comes with a clear explanation of the correct answer, so you understand the reasoning instead of just memorizing.",
-      "screenshot": "/features/feature_7.jpeg"
+      "title": "Why is this correct?",
+      "description": "Every question comes with a clear explanation, so you understand the answer instead of memorising it.",
+      "screenshot": "/screens/screen-7.jpg"
     },
     {
-      "title": "Instant Translations",
-      "description": "Translate any question and its answer options into your language with one tap, so nothing gets lost in translation while you study.",
-      "screenshot": "/features/feature_8.jpeg"
+      "title": "One-tap translations",
+      "description": "Translate any question and its answers into your language, so nothing gets lost in translation.",
+      "screenshot": "/screens/screen-8.jpg"
     },
     {
-      "title": "Flashcards",
-      "description": "Review key German vocabulary from the questions with flip-to-reveal flashcards, complete with translations to help the terms stick.",
-      "screenshot": "/features/feature_6.jpeg"
+      "title": "Vocabulary flashcards",
+      "description": "Learn the German words behind the questions with flip-to-reveal flashcards, or create your own.",
+      "screenshot": "/screens/screen-6.jpg"
     },
     {
-      "title": "Study Dashboard",
-      "description": "Access all study modes, track your progress, and select your Bundesland for region-specific questions. This is your main hub for preparing for the 'Leben in Deutschland' or Einbürgerungstest.",
-      "screenshot": "/features/feature_1.jpeg"
+      "title": "Your study dashboard",
+      "description": "All study modes in one place: practice, state questions, mock exams and saved questions.",
+      "screenshot": "/screens/screen-1.jpg"
     },
     {
-      "title": "Track Your Progress",
-      "description": "See your overall completion, daily streak, and a breakdown by category to know exactly where to focus your studying next.",
-      "screenshot": "/features/feature_9.jpeg"
+      "title": "Progress & streaks",
+      "description": "See your completion, your daily streak and a breakdown by topic, so you know where to focus next.",
+      "screenshot": "/screens/screen-9.jpg"
     },
     {
-      "title": "Mock Test Results",
-      "description": "At the end of a mock test, review your performance. See the number of correct and incorrect answers, and get an encouraging message to keep practicing and improving.",
-      "screenshot": "/features/feature_4.jpeg"
+      "title": "Mock exam results",
+      "description": "See right away whether you would have passed, with your correct and incorrect answers.",
+      "screenshot": "/screens/screen-4.jpg"
     },
     {
-      "title": "Select Your Bundesland",
-      "description": "Customize your study experience by selecting your Bundesland. This ensures that you get the specific regional questions relevant to your state in Germany.",
-      "screenshot": "/features/feature_5.jpeg"
+      "title": "Pick your Bundesland",
+      "description": "Choose one of the 16 states to get its 10 regional questions in practice and mock exams.",
+      "screenshot": "/screens/screen-5.jpg"
     },
     {
-      "title": "Answer Feedback",
-      "description": "Receive immediate feedback on your answers. Correct responses are highlighted in green, while incorrect ones appear in red, helping you learn and improve your understanding of key topics.",
-      "screenshot": "/features/feature_3.jpeg"
+      "title": "Instant feedback",
+      "description": "Green for correct, red for wrong. You see the result the moment you answer.",
+      "screenshot": "/screens/screen-3.jpg"
     }
   ]
 }

@@ -1,241 +1,123 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import {
+  BookOpenCheck,
+  Bookmark,
+  Image as ImageIcon,
+  Languages,
+  Layers,
+  Lightbulb,
+  MapPin,
+  Timer,
+  WifiOff,
+} from "lucide-react";
 
-type Feature = {
-  number: string;
-  title: string;
-  description: string;
-  iconPath: string;
-};
+const features = [
+  {
+    title: "All 310 official questions",
+    description:
+      "The complete 2026 Leben in Deutschland catalogue: politics, history, law and society, sorted by topic, with a filter for questions you haven't studied yet.",
+    icon: BookOpenCheck,
+    tone: "bg-sun",
+  },
+  {
+    title: "Mock exams like the real test",
+    description:
+      "33 questions, a timer and pass/fail scoring, just like the exam. Keep a mock-test streak going until passing feels routine.",
+    icon: Timer,
+    tone: "bg-sky",
+  },
+  {
+    title: "Your Bundesland included",
+    description:
+      "Pick one of the 16 states and its 10 state questions are added to your practice. Bayern, Berlin, NRW and the rest are all covered.",
+    icon: MapPin,
+    tone: "bg-lime",
+  },
+  {
+    title: "Understand, don't memorise",
+    description:
+      "Every answer explains why it's correct, with the legal or historical background, so the knowledge sticks.",
+    icon: Lightbulb,
+    tone: "bg-coral",
+  },
+  {
+    title: "Translate with one tap",
+    description:
+      "The exam is in German, but you can study in English, Turkish, Arabic, Russian, Persian, Polish, Romanian, Spanish, Italian and more.",
+    icon: Languages,
+    tone: "bg-sky",
+  },
+];
 
-const features: Feature[] = [
-  {
-    number: "01",
-    title: "300+ Official Questions",
-    description:
-      "Practice every official Einbürgerungstest question, organized for clear and structured study.",
-    iconPath: "/images/icon_1.svg",
-  },
-  {
-    number: "02",
-    title: "Realistic Mock Tests",
-    description:
-      "Simulate the exam end-to-end with full mock tests and timed sessions to know exactly where you stand.",
-    iconPath: "/images/icon_7.svg",
-  },
-  {
-    number: "03",
-    title: "All 16 Bundesländer",
-    description:
-      "Pick your state and study the region-specific questions you'll actually be asked.",
-    iconPath: "/images/icon_9.svg",
-  },
-  {
-    number: "04",
-    title: "Instant Feedback",
-    description:
-      "Correct answers in green, mistakes in red — learn the moment you answer.",
-    iconPath: "/images/icon_2.svg",
-  },
-  {
-    number: "05",
-    title: "Save Favorites",
-    description:
-      "Star the trickiest questions and revisit them anytime to lock in what you've learned.",
-    iconPath: "/images/icon_5.svg",
-  },
-  {
-    number: "06",
-    title: "Offline & Private",
-    description:
-      "No account, no internet, no tracking. Study anywhere with your data safely on your device.",
-    iconPath: "/images/icon_6.svg",
-  },
+const extras = [
+  { label: "Visual questions", icon: ImageIcon },
+  { label: "Vocabulary flashcards", icon: Layers },
+  { label: "Saved questions", icon: Bookmark },
+  { label: "100% offline", icon: WifiOff },
 ];
 
 export function Features() {
   return (
-    <section id="features" className="py-20 lg:py-28 bg-warm-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="features" className="relative overflow-hidden bg-white py-16 lg:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-start gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-xl mx-auto mb-14"
+          className="lg:sticky lg:top-28"
         >
-          <span className="text-sm font-semibold text-sage-600 uppercase tracking-wider">
+          <span className="text-sm font-bold uppercase tracking-wider text-sky-700">
             Features
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 tracking-tight">
-            Everything you need{" "}
-            <span className="text-gradient">in one place</span>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Everything you need for the{" "}
+            <span className="relative inline-block">
+              <span className="relative z-10">Einbürgerungstest</span>
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-1 z-0 h-3 bg-lime" />
+            </span>
           </h2>
-          <p className="mt-3 text-base text-navy-400">
-            Built specifically for the Leben in Deutschland test.
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-neutral-600">
+            Built only for the Leben in Deutschland test. Study for ten minutes
+            a day and walk into the exam knowing you&apos;ll pass.
           </p>
+          <ul className="mt-8 grid max-w-sm grid-cols-2 gap-3">
+            {extras.map(({ label, icon: Icon }) => (
+              <li key={label} className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Icon className="h-4 w-4 text-sky-700" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <BentoCard
-            feature={features[0]}
-            index={0}
-            className="sm:col-span-2 bg-feature-indigo"
-            layout="horizontal"
-          />
-
-          <BentoCard
-            feature={features[1]}
-            index={1}
-            className="sm:row-span-2 bg-feature-rose"
-            layout="tall"
-          />
-
-          <BentoCard
-            feature={features[2]}
-            index={2}
-            className="bg-feature-eucalyptus"
-            layout="compact"
-          />
-
-          <BentoCard
-            feature={features[3]}
-            index={3}
-            className="bg-feature-honey"
-            layout="compact"
-          />
-
-          <BentoCard
-            feature={features[4]}
-            index={4}
-            className="bg-feature-terra"
-            layout="compact"
-          />
-
-          <BentoCard
-            feature={features[5]}
-            index={5}
-            className="sm:col-span-2 bg-feature-graphite"
-            layout="horizontal"
-          />
+        <div className="flex flex-col gap-4">
+          {features.map(({ title, description, icon: Icon, tone }, index) => (
+            <motion.article
+              key={title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="flex gap-5 rounded-[1.75rem] bg-paper p-5 sm:gap-7 sm:p-6"
+            >
+              <div className={`${tone} flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16`}>
+                <Icon className="h-7 w-7 text-ink sm:h-8 sm:w-8" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-extrabold text-ink sm:text-2xl">
+                  {title}
+                </h3>
+                <p className="mt-2 max-w-md text-[15px] leading-relaxed text-neutral-600">
+                  {description}
+                </p>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-interface BentoCardProps {
-  feature: Feature;
-  index: number;
-  className: string;
-  layout: "horizontal" | "tall" | "compact";
-}
-
-function BentoCard({ feature, index, className, layout }: BentoCardProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className={`${className} rounded-2xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl`}
-    >
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/[0.06]" />
-        <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-white/[0.04]" />
-        <div className="absolute top-1/2 left-1/3 w-24 h-24 rounded-full bg-white/[0.03]" />
-        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-black/[0.08]" />
-      </div>
-
-      {layout === "horizontal" && <HorizontalLayout feature={feature} />}
-      {layout === "tall" && <TallLayout feature={feature} />}
-      {layout === "compact" && <CompactLayout feature={feature} />}
-    </motion.div>
-  );
-}
-
-function HorizontalLayout({ feature }: { feature: Feature }) {
-  return (
-    <div className="relative z-10 h-full flex items-end justify-between p-6 sm:p-8 min-h-[220px]">
-      <div className="flex-1">
-        <span className="inline-block text-sm font-semibold text-white/55 tracking-[0.15em] mb-3">
-          {feature.number}
-        </span>
-        <h3 className="text-2xl font-bold text-white mb-2">{feature.title}</h3>
-        <p className="text-sm text-white/80 leading-relaxed max-w-[280px]">
-          {feature.description}
-        </p>
-      </div>
-      <div className="w-24 h-24 sm:w-28 sm:h-28 relative flex-shrink-0 ml-4 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
-        <Image
-          src={feature.iconPath}
-          alt={feature.title}
-          fill
-          className="object-contain drop-shadow-lg"
-          unoptimized
-          loading="lazy"
-        />
-      </div>
-    </div>
-  );
-}
-
-function TallLayout({ feature }: { feature: Feature }) {
-  return (
-    <div className="relative z-10 h-full flex flex-col p-6 sm:p-8 min-h-[280px] sm:min-h-0">
-      <span className="inline-block text-sm font-semibold text-white/55 tracking-[0.15em] mb-3">
-        {feature.number}
-      </span>
-      <div className="flex-1 flex items-center justify-center py-6">
-        <div className="w-28 h-28 sm:w-36 sm:h-36 relative transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
-          <Image
-            src={feature.iconPath}
-            alt={feature.title}
-            fill
-            className="object-contain drop-shadow-lg"
-            unoptimized
-            loading="lazy"
-          />
-        </div>
-      </div>
-      <div>
-        <h3 className="text-2xl font-bold text-white mb-2">{feature.title}</h3>
-        <p className="text-sm text-white/80 leading-relaxed">
-          {feature.description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function CompactLayout({ feature }: { feature: Feature }) {
-  return (
-    <div className="relative z-10 h-full flex flex-col p-6 min-h-[220px]">
-      <div className="flex items-start justify-between mb-auto">
-        <span className="inline-block text-sm font-semibold text-white/55 tracking-[0.15em]">
-          {feature.number}
-        </span>
-        <div className="w-14 h-14 sm:w-16 sm:h-16 relative transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-          <Image
-            src={feature.iconPath}
-            alt={feature.title}
-            fill
-            className="object-contain drop-shadow-lg"
-            unoptimized
-            loading="lazy"
-          />
-        </div>
-      </div>
-      <div className="mt-auto">
-        <h3 className="text-2xl font-bold text-white mb-1.5">
-          {feature.title}
-        </h3>
-        <p className="text-[13px] text-white/80 leading-relaxed">
-          {feature.description}
-        </p>
-      </div>
-    </div>
   );
 }
