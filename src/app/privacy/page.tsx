@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy - DEU App",
-  description:
-    "Privacy Policy for the DEU App. Learn how we handle your data while preparing for the Leben in Deutschland test.",
-};
+import { getPageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = getPageMetadata({
+  title: "Privacy Policy",
+  description: site.privacyDescription,
+  path: "/privacy",
+});
 
 export default function PrivacyPolicy() {
   return (

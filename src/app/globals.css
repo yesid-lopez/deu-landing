@@ -92,3 +92,13 @@ html {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delayed {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
